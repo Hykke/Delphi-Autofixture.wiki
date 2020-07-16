@@ -1,5 +1,4 @@
 There are quite a few differences between the .Net Autofixture, and the Delphi version. This page explains the differences
-# Summary
 
 ## Create versus New
 In .net the function "Create" is used to create anonymous objects or values. In Delphi there is a convention that the Create function is always a constructor for the object, so keeping the original Create function would not make sense for a Delphi developer or would easily lead to confusion.
