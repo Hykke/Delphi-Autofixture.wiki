@@ -1,0 +1,1 @@
+The .Net autofixture has a cheat sheet, this page takes the same cheat sheet, and shows how the same things can be accomplished in the Delphi version of autofixture.
