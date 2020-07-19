@@ -145,12 +145,12 @@ http://blog.ploeh.dk/2009/05/11/AnonymousSequencesWithAutoFixture.aspx
 ## Sequence of Custom Objects ##
 
 ``` delphi
-  myInstances := vFixture.NewList<MyClass>();
+  myInstances := vFixture.NewList<TMyClass>();
 ```
 
 ### Sample Result ###
 
-`TList<MyClass>`:  
+`TList<TMyClass>`:  
 * MyClass:  
  * MyText: string: "MyText {fda10499-e112-476b-924a-2c7b831227f2}"  
 * MyClass:  
@@ -164,14 +164,16 @@ http://blog.ploeh.dk/2009/05/11/AnonymousSequencesWithAutoFixture.aspx
 
 ## Add to Collection ##
 
+The function "AddManyTo" is not yet implemented in delphi - is simple to do, so should be available shortly
+
 ``` C#
-var list = new List<MyClass>();
+var list = new List<TMyClass>();
 fixture.AddManyTo(list);
 ```
 
 ### Sample Result ###
 
-`List<MyClass>`:  
+`List<TMyClass>`:  
 * MyClass:  
  * MyText: string: "MyTextca86de74-e8df-46b1-bc15-63f763ce9e07"  
 * MyClass:  
@@ -185,10 +187,10 @@ http://blog.ploeh.dk/2009/05/11/AnonymousSequencesWithAutoFixture.aspx
 
 ## Set Property ##
 
-``` C#
-var mc = fixture.Build<MyClass>()
-                .With(x => x.MyText, "Ploeh")
-                .Create();
+``` delphi
+  myClass := vFixture.Build<TMyClass>()
+                .With<string>("MyText", "Ploeh")
+                .New;
 ```
 
 ### Sample Result ###
@@ -196,23 +198,35 @@ var mc = fixture.Build<MyClass>()
 MyClass:  
 * MyText: string: "Ploeh"
 
+Although the above syntax is correct, and works in the delphi version, it is not checked at compile time that "MyText" is even an attrubute in TMyClass. This syntax only available in the delphi version because the compile time checked version that does exactly the same thing is a lot more wordy in delphi:
+
+``` delphi
+  myClass := vFixture.Build<TMyClass>
+                .WithValue<string>(
+                  function(AMyClass: TMyClass): String
+                  begin
+                    Result := AMyClass.MyText;
+                  end
+                , "Ploeh").New;
+```
+
 ### More Information ###
 
 http://blog.ploeh.dk/2009/06/01/SettingPropertyValuesWhileBuildingAnonymousVariablesWithAutoFixture.aspx
 
 ## Disable AutoProperties ##
 
-``` C#
-var sut = fixture.Build<Vehicle>()
-                 .OmitAutoProperties()
-                 .Create();
+``` delphi
+  sut = vFixture.Build<Vehicle>
+                 .OmitAutoProperties
+                 .New;
 ```
 
 ### Sample Result ###
 
 Vehicle:  
-* Wheels: int: 4  
-The Wheels property will have the default value of 4, instead of having an auto generated value assigned via its setter
+* Wheels: int: 0  
+The Wheels property will have the default value of int 0, instead of having an auto generated value assigned
 
 ### More Information ###
 
