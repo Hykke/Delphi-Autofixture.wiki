@@ -237,7 +237,8 @@ http://blog.ploeh.dk/2009/07/23/DisablingAutoPropertiesInAutoFixture.aspx
 ``` delphi
   vPerson := vFixture.Build<TPerson>()
                     .Without('FSpouse')
-                    .New`
+                    .New;
+```
 
 ### Sample Result ###
 
