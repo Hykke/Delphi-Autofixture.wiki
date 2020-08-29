@@ -217,7 +217,7 @@ http://blog.ploeh.dk/2009/06/01/SettingPropertyValuesWhileBuildingAnonymousVaria
 ## Disable AutoProperties ##
 
 ``` delphi
-  sut = vFixture.Build<TVehicle>
+  sut := vFixture.Build<TVehicle>
                  .OmitAutoProperties
                  .New;
 ```
@@ -234,18 +234,17 @@ http://blog.ploeh.dk/2009/07/23/DisablingAutoPropertiesInAutoFixture.aspx
 
 ## Disable Property ##
 
-``` C#
-var person = fixture.Build<Person>()
-                    .Without(p => p.Spouse)
-                    .Create();
-```
+``` delphi
+  vPerson := vFixture.Build<TPerson>()
+                    .Without('FSpouse')
+                    .New`
 
 ### Sample Result ###
 
-Person:  
-* BirthDay: DateTime: {18.08.2009 07:37:06}  
-* Name: String: "Name949c7c83-c77b-434f-a8fe-e0aa73f81fbe"  
-* Spouse: Person: null  
+TPerson:  
+* FBirthDay: TDateTime: {18.08.2020 07:37:06}  
+* FName: String: "FName {E8340311-E4E0-44EE-A8E6-EC2A7E844C1F}" 
+* FSpouse: TPerson: nil
 
 ### More Information ###
 
