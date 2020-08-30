@@ -1,4 +1,4 @@
-The .Net autofixture has a cheat sheet, this page takes the same cheat sheet, and shows how the same things can be accomplished in the Delphi version of autofixture. Beware: links from this page goes to the original blog by Mark Seemann, which is of course about the .net version of Autofixture.
+The .Net autofixture has a [cheat sheet](https://github.com/AutoFixture/AutoFixture/wiki/Cheat-Sheet), this page takes the same cheat sheet, and shows how the same things can be accomplished in the Delphi version of autofixture. Beware: links from this page goes to the original blog by Mark Seemann, which is of course about the .net version of Autofixture.
 
 This page contains short code snippets that demonstrate AutoFixture features. All examples assume that a Fixture instance called *vFixture* has previously been created like this:
 
