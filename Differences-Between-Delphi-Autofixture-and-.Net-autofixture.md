@@ -32,6 +32,12 @@ In Autofixture you can use the "Build" function to define quick changes to defau
 
 The delphi version of autofixture currently does not have a "Customize" function (work in progress though), instead you can use the "Configure" function. The configure function has exactly the same interface as Build (In fact behind the scenes it's the same object returned). The only difference is that Configure stores the generated configurations inside autofixture for later use, while the "Build" function only returns the object for one-time use.
 
+## Overriding customization
+
+In the .Net version of AutoFixture the default behaviour of a new customization built using the Customize<ObjectType> is that it will override any previous customizations. Not so in the delphi version. if you call Configure multiple times in delphi, you will just get a reference to the same TObjectConfig<T> object. This object will of course contain any previous configurations created for this type. If you call configure first, and then Build later, the build object is NOT the same object, but the generation of any properties not specifically initialized inside the build will defer to the previously defined configure. 
+
+I see this as an improvement over the .Net version, since it's not obvious why it should not be possible to first configure one property, and later another property of the same class. This also allows you to generate one object, then change the config slightly before generating another.
+
 ## Exec instead of "Do"
 Since "Do" is a reserved word in Delphi, the "Do" function is called "Exec" instead in Delphi. This is relevant for both the Build<T> interface as well as the Configure<T> interface.
 
