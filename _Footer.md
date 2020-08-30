@@ -1,1 +1,1 @@
-[Delphi autofixture](https://github.com/Hykke/Delphi-Autofixture) is based on the original .Net [Autofixture](https://github.com/AutoFixture/AutoFixture)
+[Delphi autofixture](https://github.com/Hykke/Delphi-Autofixture) is based on the original [.Net Autofixture](https://github.com/AutoFixture/AutoFixture)
