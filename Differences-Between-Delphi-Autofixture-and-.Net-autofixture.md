@@ -33,4 +33,31 @@ In Autofixture you can use the "Build" function to define quick changes to defau
 The delphi version of autofixture currently does not have a "Customize" function (work in progress though), instead you can use the "Configure" function. The configure function has exactly the same interface as Build (In fact behind the scenes it's the same object returned). The only difference is that Configure stores the generated configurations inside autofixture for later use, while the "Build" function only returns the object for one-time use.
 
 ## Exec instead of "Do"
-Since "Do" is a reserved word in Delphi, the "Do" function is called "Exec" instead in Delphi.
+Since "Do" is a reserved word in Delphi, the "Do" function is called "Exec" instead in Delphi. This is relevant for both the Build<T> interface as well as the Configure<T> interface.
+
+## lambda expressions versus anonymous functions
+The delphi version of autofixture uses anonymous functions whenever the original AutoFixture would have used lamda expressions. This means that the delphi version becomes a lot more "wordy" than the .net version. For inastance this is how a lambda expression looks in .net:
+
+``` C#
+x => x.field
+```
+
+The equivalent anonymous function in delphi cannot be created without specifying the type of the x parameter for the function:
+``` C#
+function (x: TMyObject) begin
+  Result := x.field;
+end
+```
+
+This is a lot more cumbersome to write, and has caused me to write functions accomplishing the same task without the compile time type safety.
+
+## Type inference
+.Net is pretty good when it comes to inferring the type of generic function, which means that quite often it's not necessary to supply the actual type for generic functions.
+
+For instance in the .net version you can use:
+``` C#
+  var myList = new List<int>();
+  fixture.AddManyTo(myList);
+```
+
+Without specifying that the version of "AddManyTo" is in fact "AddManyTo&lt;int&gt;". Delphi is pretty bad in comparison, quite often when you think it should be possible for the delphi compiler to infer the type, it will be unable to do so, and you are usually better off simply specifying the type of the generic functions at all times.
