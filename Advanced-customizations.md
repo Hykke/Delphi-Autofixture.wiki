@@ -8,4 +8,6 @@ The TValueGenerator is responsible for the generation of random values for all p
 
 There are several ways to override this default functionality, the easy way to do it is described in the Cheat sheet (see the link above), but it's also possible to create your own IValueGenerator, and inject this into AutoFixture. 
 
-To give you an idea about what can be accomplished, start by reading [this page from Mark Seemann's blog](https://blog.ploeh.dk/2010/10/19/Convention-basedCustomizationswithAutoFixture/) about the .net version of AutoFixture.
+To give you an idea about what can be accomplished, start by reading [this page from Mark Seemann's blog](https://blog.ploeh.dk/2010/10/19/Convention-basedCustomizationswithAutoFixture/) about the .net version of AutoFixture. The same functionality as found on this page can be implemented in Delphi in the following way:
+
+Start by creating a class that implements the IValutGenerator interface, to do that you must import
